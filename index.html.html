@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telekasa - Penyedia Solusi IT Nomor 1 di Indonesia</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* slate-950 */
+            color: #e2e8f0;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animasi Scrolling Partner */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .partner-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+
+        .partner-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                
+                <!-- ========================================== -->
+                <!-- [LOGO PERUSAHAAN - NAVBAR]  -->
+                <!-- Menggunakan logo.png sesuai permintaan -->
+                <!-- ========================================== -->
+                <img src="logo.png" alt="Telekasa Logo" class="h-8 md:h-10 w-auto object-contain shrink-0">
+                <!-- ========================================== -->
+
+                <span class="text-xl md:text-2xl font-bold tracking-tight text-white">Telekasa</span>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#products" class="text-slate-300 hover:text-blue-400 font-medium transition-colors">Produk</a>
+                <a href="#about" class="text-slate-300 hover:text-blue-400 font-medium transition-colors">Tentang Kami</a>
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg shadow-blue-600/20">
+                    Hubungi Kami
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="md:hidden text-white p-2">
+                <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-6 py-8 flex flex-col space-y-6">
+            <a href="#products" class="mobile-link text-slate-200 text-xl font-semibold border-b border-slate-800 pb-2">Produk</a>
+            <a href="#about" class="mobile-link text-slate-200 text-xl font-semibold border-b border-slate-800 pb-2">Tentang Kami</a>
+            <a href="#contact" class="mobile-link bg-blue-600 text-white px-6 py-4 rounded-xl font-bold text-center text-lg shadow-lg">
+                Hubungi Kami
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[90vh] md:min-h-screen flex items-center pt-24 md:pt-20 overflow-hidden px-4">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-20 md:opacity-30 mix-blend-overlay" alt="Background">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950"></div>
+        </div>
+        
+        <div class="absolute top-1/4 -left-20 w-64 h-64 md:w-96 md:h-96 bg-blue-600/10 rounded-full blur-[80px] md:blur-[120px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-2 md:px-6 grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="space-y-6 md:space-y-8 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-3 py-1 md:px-4 md:py-1.5 rounded-full mx-auto md:mx-0">
+                    <span class="text-blue-400 text-[10px] md:text-sm font-semibold tracking-wide uppercase tracking-widest">Penyedia Solusi IT Nomor 1 di Indonesia</span>
+                </div>
+                <h1 class="text-4xl md:text-7xl font-extrabold text-white leading-[1.1]">
+                    Membangun Masa Depan <br /> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Digital Anda</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    Kami adalah ahli dalam menyediakan infrastruktur cloud, solusi geospasial, dan integrasi sistem terbaik untuk akselerasi bisnis Anda menyongsong 2026.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                    <a href="#products" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all flex justify-center items-center group shadow-xl shadow-blue-600/20">
+                        Layanan Kami <i data-lucide="chevron-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#about" class="px-8 py-4 bg-slate-900/50 border border-slate-800 text-white rounded-xl font-bold hover:bg-slate-800 transition-all text-center">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:block">
+                <div class="bg-slate-900/40 backdrop-blur-xl border border-slate-700/50 p-8 rounded-3xl shadow-2xl">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700/30">
+                            <p class="text-slate-400 text-xs font-medium uppercase mb-1">CLOUD UP-TIME</p>
+                            <p class="text-2xl font-bold text-green-400">99.99%</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700/30">
+                            <p class="text-slate-400 text-xs font-medium uppercase mb-1">INTEGRATION SPEED</p>
+                            <p class="text-2xl font-bold text-blue-400">2x Faster</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700/30">
+                            <p class="text-slate-400 text-xs font-medium uppercase mb-1">LATENCY</p>
+                            <p class="text-2xl font-bold text-purple-400">< 20ms</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700/30">
+                            <p class="text-slate-400 text-xs font-medium uppercase mb-1">SECURITY</p>
+                            <p class="text-2xl font-bold text-orange-400">Enterprise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER SECTION -->
+    <div id="partner-section" class="bg-slate-950/80 py-12 border-y border-slate-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-10 text-center">
+            <p class="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-[0.4em]">Strategic Product Partners</p>
+        </div>
+        
+        <div class="flex overflow-hidden relative">
+            <div id="partner-track" class="partner-track whitespace-nowrap flex items-center gap-16 md:gap-32 px-4">
+                <!-- Konten diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 md:py-32 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+                <div class="w-full md:w-1/2">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" class="relative rounded-3xl shadow-2xl border border-slate-800 w-full object-cover h-[300px] md:h-auto" alt="Tech Office">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h2 class="text-blue-500 font-bold uppercase text-sm tracking-widest">Tentang Telekasa</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-white leading-tight">Expert IT Solutions Provider</h3>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        PT Teknologi Komunikasi Angkasa (Telekasa) berdedikasi untuk mentransformasi lanskap digital di Indonesia melalui tim teknis ahli dan visi pasar IT yang kuat menyongsong 2026.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <!-- Item 1 -->
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
+                                <i data-lucide="handshake" class="text-blue-500 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg leading-tight mb-1">Kemitraan yang kuat dengan principle</h4>
+                                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Berkolaborasi erat dengan pemimpin teknologi dunia.</p>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
+                                <i data-lucide="briefcase" class="text-blue-500 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg leading-tight mb-1">Pengalaman Pekerjaan</h4>
+                                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Rekam jejak sukses dalam implementasi berbagai skala.</p>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
+                                <i data-lucide="layers" class="text-blue-500 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg leading-tight mb-1">Fleksibilitas</h4>
+                                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Solusi yang adaptif mengikuti kebutuhan bisnis Anda.</p>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
+                                <i data-lucide="user-check" class="text-blue-500 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg leading-tight mb-1">Customer Focus</h4>
+                                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Prioritas utama kami adalah kepuasan pelanggan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT SECTION -->
+    <section id="products" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-blue-500 font-bold uppercase text-sm tracking-widest">Layanan Kami</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white">Produk & Layanan Unggulan</h3>
+                <p class="text-slate-400 max-w-2xl mx-auto">Kami menghadirkan teknologi masa depan hari ini untuk mendukung pertumbuhan bisnis Anda.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Item 1 -->
+                <div class="group bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden hover:border-blue-500/50 transition-all duration-500 flex flex-col shadow-lg">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="SI">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300">
+                            <i data-lucide="settings" class="text-blue-500 group-hover:text-white w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">Sistem Integrator</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Solusi integrasi sistem end-to-end untuk efisiensi operasional skala besar.</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="group bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden hover:border-blue-500/50 transition-all duration-500 flex flex-col shadow-lg">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Cloud">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300">
+                            <i data-lucide="cloud" class="text-blue-500 group-hover:text-white w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">Cloud Infrastructure</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Infrastruktur Cloud & CDN performa tinggi bersama Akamai global network.</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="group bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden hover:border-blue-500/50 transition-all duration-500 flex flex-col shadow-lg">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Geospatial">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300">
+                            <i data-lucide="globe" class="text-blue-500 group-hover:text-white w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">Solusi Geospasial</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Visualisasi data lokasi lanjut didukung CARTO Platform kelas dunia.</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="group bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden hover:border-blue-500/50 transition-all duration-500 flex flex-col shadow-lg">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Hardware">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300">
+                            <i data-lucide="cpu" class="text-blue-500 group-hover:text-white w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">IT Hardware</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Penyediaan perangkat keras IT berkualitas tinggi dari principal terpercaya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 md:py-32 bg-slate-950 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-slate-900 border border-slate-800 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+
+                <div class="grid lg:grid-cols-2 gap-12 md:gap-20 relative z-10">
+                    <div class="space-y-10">
+                        <div class="text-center lg:text-left">
+                            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Siap untuk <br/><span class="text-blue-500">Transformasi Digital?</span></h2>
+                            <p class="text-slate-400 text-lg">Tim ahli Telekasa siap mendampingi perjalanan teknologi perusahaan Anda hingga 2026 dan seterusnya.</p>
+                        </div>
+                        
+                        <div class="space-y-4 md:space-y-6">
+                            <a href="https://wa.me/6285714170447" target="_blank" class="flex flex-col sm:flex-row items-center p-6 bg-green-500/5 border border-green-500/20 rounded-2xl group hover:bg-green-500 transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center text-white sm:mr-6 mb-4 sm:mb-0 shadow-lg group-hover:bg-white group-hover:text-green-500 transition-colors">
+                                    <i data-lucide="message-circle" class="w-8 h-8"></i>
+                                </div>
+                                <div class="text-center sm:text-left">
+                                    <p class="text-[10px] text-green-500 font-black uppercase tracking-widest mb-1 group-hover:text-white transition-colors">WhatsApp Fast Response</p>
+                                    <p class="text-white font-bold text-xl md:text-2xl tracking-tight">+62 857-1417-0447</p>
+                                </div>
+                            </a>
+
+                            <a href="mailto:teknologikomunikasiangkasa@gmail.com" class="flex flex-col sm:flex-row items-center p-6 bg-blue-500/5 border border-blue-500/20 rounded-2xl group hover:bg-blue-500 transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white sm:mr-6 mb-4 sm:mb-0 shadow-lg group-hover:bg-white group-hover:text-blue-500 transition-colors">
+                                    <i data-lucide="mail" class="w-8 h-8"></i>
+                                </div>
+                                <div class="text-center sm:text-left w-full overflow-hidden">
+                                    <p class="text-[10px] text-blue-400 font-black uppercase tracking-widest mb-1 group-hover:text-white transition-colors">Email Official</p>
+                                    <p class="text-white font-bold text-base md:text-lg break-all">teknologikomunikasiangkasa@gmail.com</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/40 backdrop-blur-md border border-slate-700/50 p-8 md:p-12 rounded-[2rem] flex flex-col justify-between shadow-inner">
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-5">
+                                <div class="shrink-0 w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center text-blue-500 border border-slate-700 shadow-md">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold text-xl mb-3">Kantor Pusat Jakarta</h3>
+                                    <p class="text-slate-400 text-base leading-relaxed">
+                                        Jl. Cemp. Wangi 3 No.10, RT.16/RW.9, Harapan Mulya, Kec. Kemayoran, Kota Jakarta Pusat, 10640.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 border border-slate-700 h-48 md:h-64 shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="Jakarta Office" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-slate-950 border-t border-slate-900 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center space-x-3 group">
+                
+                <!-- ========================================== -->
+                <!-- [LOGO PERUSAHAAN - FOOTER]  -->
+                <!-- Menggunakan logo.png -->
+                <!-- ========================================== -->
+                <img src="logo.png" alt="Telekasa Logo" class="h-10 w-auto object-contain shrink-0">
+                <!-- ========================================== -->
+
+                <div class="flex flex-col">
+                    <span class="text-2xl font-black text-white leading-none tracking-tighter">Telekasa</span>
+                    <span class="text-[10px] text-blue-500 uppercase font-bold tracking-[0.2em] mt-1">Teknologi Komunikasi Angkasa</span>
+                </div>
+            </div>
+            <div class="flex flex-col items-center md:items-end space-y-2 text-center md:text-right">
+                <p class="text-slate-500 text-sm font-medium">
+                    © 2026 PT Teknologi Komunikasi Angkasa. All Rights Reserved.
+                </p>
+                <div class="flex space-x-6 text-slate-400 text-xs">
+                    <a href="https://www.linkedin.com/in/muhammad-nurulloh-bestami-6a016b15a/" target="_blank" class="hover:text-blue-400 transition-colors flex items-center">
+                        <i data-lucide="linkedin" class="w-4 h-4 mr-1"></i> LinkedIn
+                    </a>
+                    <a href="#" class="hover:text-blue-400 transition-colors">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ==========================================
+         * [TARUH LOGO PARTNER DI SINI - ARRAY]
+         * ==========================================
+         * Menggunakan link url aset lokal untuk deploy GitHub.
+         */
+        const partnersData = [
+            { name: "Akamai", logoUrl: "assets/akamai.png" },
+            { name: "Hitachi Vantara", logoUrl: "assets/hv.png" },
+            { name: "Lintas Arta", logoUrl: "assets/lintasarta.png" },
+            { name: "CARTO Platform", logoUrl: "assets/carto.png" },
+            { name: "Centra Data Tech", logoUrl: "assets/cdt.png" }
+        ];
+        // ==========================================
+
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'py-3', 'shadow-lg');
+                navbar.classList.remove('py-5');
+            } else {
+                navbar.classList.remove('glass', 'py-3', 'shadow-lg');
+                navbar.classList.add('py-5');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Render Partners
+        const partnerTrack = document.getElementById('partner-track');
+        const renderPartners = () => {
+            // Gabungkan data dua kali agar scrolling terlihat seamless (infinite loop)
+            const doublePartners = [...partnersData, ...partnersData];
+            
+            partnerTrack.innerHTML = doublePartners.map(partner => `
+                <div class="inline-flex items-center justify-center min-w-[150px] md:min-w-[200px]">
+                    ${partner.logoUrl ? `
+                        <img src="${partner.logoUrl}" alt="${partner.name}" class="h-8 md:h-12 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale brightness-200">
+                    ` : `
+                        <span class="text-slate-500 font-bold text-xl md:text-4xl tracking-tighter opacity-40 hover:opacity-100 hover:text-blue-500 transition-all duration-300 cursor-default select-none">
+                            ${partner.name}
+                        </span>
+                    `}
+                </div>
+            `).join('');
+        };
+
+        renderPartners();
+    </script>
+</body>
+</html>
